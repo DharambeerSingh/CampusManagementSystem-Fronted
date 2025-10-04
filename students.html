@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Students</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+    /* General container */
+.container {
+    max-width: 1000px;
+    margin: 100px auto 50px; /* top margin for navbar space */
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* Page heading */
+.container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Students table */
+#studentsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+#studentsTable th, #studentsTable td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+    font-size: 16px;
+}
+
+#studentsTable th {
+    background-color: #17a2b8; /* teal blue header */
+    color: white;
+    font-weight: bold;
+}
+
+#studentsTable tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#studentsTable tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Add Student Form */
+#studentForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+#studentForm input {
+    flex: 1 1 45%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#studentForm button {
+    flex: 1 1 100%;
+    padding: 12px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#studentForm button:hover {
+    background-color: #218838;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #studentForm input {
+        flex: 1 1 100%;
+    }
+}
+
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo">Campus Project</div>
+  <ul class="nav-links">
+    <li><a href="dashboard.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="students.html">Students</a></li>
+    <!-- <li><a href="#" id="logoutBtn">Logout</a></li> -->
+     <li><a href="#" onclick="logout()">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <h2>Students</h2>
+  <table id="studentsTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Roll Number</th>
+        <th>Year</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h3>Add New Student</h3>
+  <form id="studentForm">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="text" id="department" placeholder="Department" required>
+    <input type="text" id="rollNumber" placeholder="Roll Number" required>
+    <input type="text" id="year" placeholder="Year" required>
+    <button type="submit">Add Student</button>
+  </form>
+</div>
+
+<script src="app.js"></script>
+<script>
+  function logout() {
+      localStorage.removeItem("user");
+      window.location.href = "login.html";
+    }
+</script>
+</body>
+</html>

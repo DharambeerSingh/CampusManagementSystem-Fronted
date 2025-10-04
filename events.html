@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Events</title>
+ <link rel="stylesheet" href="styles.css"> 
+ <style>
+    /* General container */
+.container {
+    max-width: 1000px;
+    margin: 100px auto 50px; /* top margin for navbar space */
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* Page heading */
+.container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Events table */
+#eventsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+#eventsTable th, #eventsTable td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+    font-size: 16px;
+}
+
+#eventsTable th {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+#eventsTable tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#eventsTable tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Add Event Form */
+#eventForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+#eventForm input {
+    flex: 1 1 45%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#eventForm button {
+    flex: 1 1 100%;
+    padding: 12px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#eventForm button:hover {
+    background-color: #218838;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #eventForm input {
+        flex: 1 1 100%;
+    }
+}
+
+ </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo">Campus Project</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="students.html">Students</a></li>
+    <!-- <li><a href="index.html">Logout</a></li> -->
+     <li><a href="#" onclick="logout()">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <h2>Campus Events</h2>
+  <table id="eventsTable">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Location</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h3>Add New Event</h3>
+  <form id="eventForm">
+    <input type="text" id="title" placeholder="Title" required>
+    <input type="date" id="date" required>
+    <input type="text" id="description" placeholder="Description" required>
+    <input type="text" id="location" placeholder="Location" required>
+    <button type="submit">Add Event</button>
+  </form>
+</div>
+
+<script src="app.js"></script>
+<script>
+  function logout() {
+      localStorage.removeItem("user");
+      window.location.href = "login.html";
+    }
+</script>
+</body>
+</html>
